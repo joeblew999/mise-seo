@@ -29,7 +29,7 @@ skills.fetch = false
 
 [tools]
 usage = { version = "7.3.0", workflow = "publish-cli.yml" }    # --help and tab-completion for the tasks' flags
-goreleaser = "2.20.0"   # the release's binaries (.goreleaser.yaml)
+goreleaser = "latest"   # the release's binaries (.goreleaser.yaml)
 
 [tasks."root:ci"]
 description = "What GitHub's CI runs (ci.yml runs exactly this), here the same: root:verify, and nothing CI adds"
