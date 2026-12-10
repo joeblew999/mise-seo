@@ -34,49 +34,49 @@ run = 'mise-seo audit{% if usage.json %} --json{% endif %}{% if usage.site %} --
 ["seo:lighthouse"]
 description = "Lighthouse on the live site on Google's servers: performance, accessibility, best practices and SEO out of 100 for every page or the one named, what fails and on which elements, real users' Core Web Vitals; fails under seo.toml's min (--desktop: the desktop page)"
 usage = 'flag "--json" help="one JSON document on stdout, instead of text"; flag "--desktop" help="score the desktop page instead of the mobile one Google indexes"; arg "[page]" help="one page, a path like /de/board or a full URL; default every page"'
-tools = { fnox = "1.47.0" }
+tools = { fnox = "latest" }
 run = 'mise-seo lighthouse{% if usage.json %} --json{% endif %}{% if usage.desktop %} --desktop{% endif %}{% if usage.page %} "{{usage.page}}"{% endif %}'
 
 ["seo:badges"]
 description = "Lighthouse on every page and the audit, then the README's badges and its scores table"
-tools = { fnox = "1.47.0" }
+tools = { fnox = "latest" }
 run = "mise-seo badges"
 
 ["seo:setup"]
 description = "the Google Cloud project, its Search Console and PageSpeed Insights APIs, and a service account key in fnox (asks first; needs gcloud auth login)"
 confirm = "Make or check the Google Cloud project, its APIs and the service account?"
-tools = { fnox = "1.47.0", "asdf:mise-plugins/mise-gcloud" = "584.0.0", python = "3.13.15" }
+tools = { fnox = "latest", "asdf:mise-plugins/mise-gcloud" = "latest", python = "latest" }
 env = { CLOUDSDK_PYTHON = "python3" }
 run = "mise-seo setup"
 
 ["seo:sites"]
 description = "the Search Console properties the service account can use; fails without Full access to seo.toml's"
 usage = 'flag "--json" help="one JSON document on stdout, instead of text"'
-tools = { fnox = "1.47.0" }
+tools = { fnox = "latest" }
 run = 'mise-seo sites{% if usage.json %} --json{% endif %}'
 
 ["seo:submit"]
 description = "the sitemap submitted to Search Console, after a passing audit (asks first)"
 confirm = "Submit the sitemap to Google Search Console?"
-tools = { fnox = "1.47.0" }
+tools = { fnox = "latest" }
 run = "mise-seo submit"
 
 ["seo:status"]
 description = "the sitemap's status in Search Console, and Google's index status of every URL in it"
 usage = 'flag "--json" help="one JSON document on stdout, instead of text"'
-tools = { fnox = "1.47.0" }
+tools = { fnox = "latest" }
 run = 'mise-seo status{% if usage.json %} --json{% endif %}'
 
 ["seo:todo"]
 description = "Google's verdict for every sitemap URL: indexed, waiting, duplicate or a problem; fails on a problem (--open: each problem's Search Console page)"
 usage = 'flag "--json" help="one JSON document on stdout, instead of text"; flag "--open" help="open Search Console on each problem (Test live URL, Request indexing)"'
-tools = { fnox = "1.47.0" }
+tools = { fnox = "latest" }
 run = 'mise-seo todo{% if usage.json %} --json{% endif %}{% if usage.open %} --open{% endif %}'
 
 ["seo:inspect"]
 description = "one URL, the home page or the one named: Google's verdict, last crawl and canonical, and its Search Console page (--open opens it)"
 usage = 'flag "--json" help="one JSON document on stdout, instead of text"; flag "--open" help="open its Search Console page (Test live URL, Request indexing)"; arg "[page]" help="a path like /de/ or a full URL; default the home page"'
-tools = { fnox = "1.47.0" }
+tools = { fnox = "latest" }
 run = 'mise-seo inspect{% if usage.json %} --json{% endif %}{% if usage.open %} --open{% endif %}{% if usage.page %} "{{usage.page}}"{% endif %}'
 
 ["seo:verify"]
